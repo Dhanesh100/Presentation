@@ -125,6 +125,12 @@ hr { border: none; border-top: 1px solid var(--rule); }
 }
 .img-ph .pt { font-size: 12px; font-weight: 600; }
 .img-ph .ps { font-size: 11px; }
+/* ── Real screenshot image ────────────── */
+.slide-img {
+  flex: 1; border-radius: 12px;
+  object-fit: cover; width: 100%;
+  min-height: 0; display: block;
+}
 
 /* ══════════════════════════════════════
    S1 — COVER
@@ -371,18 +377,26 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
 <body>
 <div class="stage" id="stage">
 
-<!-- S1 COVER — Blue + White ─────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 1 — COVER
+     Edit: your name, role, tagline, caption, and the 4 stats
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide active" id="s1">
   <div class="l">
     <div class="yr">Performance Review · 2025–2026</div>
     <div>
+      <!-- EDIT: role title -->
       <div class="role">Product Design · CoverSure</div>
+      <!-- EDIT: your name -->
       <h1>Dhanesh</h1>
+      <!-- EDIT: 3 focus areas (separate with · ) -->
       <div class="focus">User Journeys &nbsp;·&nbsp; System Thinking &nbsp;·&nbsp; Scalability</div>
     </div>
+    <!-- EDIT: bottom caption -->
     <div style="font-size:12px;color:var(--ink-3)">End-to-end ownership across key product experiences</div>
   </div>
   <div class="r">
+    <!-- EDIT: 4 stats — number and label -->
     <div class="cs"><div class="cs-n">10+</div><div class="cs-l">User journeys designed</div></div>
     <div class="cs"><div class="cs-n">6+</div><div class="cs-l">Buying flows optimized</div></div>
     <div class="cs"><div class="cs-n">1</div><div class="cs-l">Design system built</div></div>
@@ -390,7 +404,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S2 GOALS — White + Blue numbers ── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 2 — GOALS
+     Edit: goal titles and descriptions (add/remove .gr rows as needed)
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide" id="s2">
   <span class="pill">Year Overview</span>
   <h2>Goals for the Year</h2>
@@ -403,11 +420,15 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S3 IMPACT — Blue family only ───── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 3 — IMPACT SNAPSHOT
+     Edit: the 4 stat numbers/labels, and the 4 key outcomes
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide" id="s3">
   <span class="pill">Year at a Glance</span>
   <h2>Impact Snapshot</h2>
   <div class="sg">
+    <!-- EDIT: stat numbers and labels -->
     <div class="sb"><div class="n">10+</div><div class="l">User journeys designed</div></div>
     <div class="sb"><div class="n">6+</div><div class="l">Buying flows optimized</div></div>
     <div class="sb"><div class="n">1</div><div class="l">Design system established</div></div>
@@ -416,6 +437,7 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   <div class="ot">
     <div class="ol">Key Outcomes</div>
     <div class="or">
+      <!-- EDIT: key outcome bullets -->
       <span class="oi">Simplified complex insurance journeys</span>
       <span class="oi">Improved decision-making clarity</span>
       <span class="oi">Built product-wide consistency</span>
@@ -424,7 +446,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- BREAKER A ────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 4 — SECTION BREAKER
+     Edit: section title and description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide breaker" id="s4">
   <div class="bn">01</div>
   <div class="bb">
@@ -435,7 +460,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S5 WORK COVERAGE — Blue family ─── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 5 — WORK COVERAGE
+     Edit: 4 category cards — category name, project names, description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide" id="s5">
   <span class="pill">Scope of Work</span>
   <h2>Work Coverage</h2>
@@ -463,7 +491,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- BREAKER B ────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 6 — SECTION BREAKER
+     Edit: section title and description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide breaker" id="s6">
   <div class="bn">02</div>
   <div class="bb">
@@ -474,7 +505,11 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S7 DD1 — Blue only ─────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 7 — DEEP DIVE 1
+     Edit: title, chips (project tags), Challenge/What I Did/Impact bullets
+     Image: put your screenshot in images/ and update src="images/dd1-buying-journey.png"
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s7">
   <div class="ddh">
     <div class="ddc"><span class="pill">Deep Dive 1 of 4</span><h2>Buying Journey Optimization</h2></div>
@@ -486,14 +521,16 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Redesigned flows into structured, guided step-by-step journeys</li><li>Standardised patterns across all buying flows</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Reduced cognitive load and decision fatigue</li><li>Consistent, reusable patterns across all products</li></ul></div>
     </div>
-    <div class="img-ph">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-      <div class="pt">App Screen</div><div class="ps">Add screenshot</div>
-    </div>
+    <!-- 📸 Drop your screenshot in images/ folder and set the filename below -->
+    <img class="slide-img" src="images/dd1-buying-journey.png" alt="Buying Journey screen">
   </div>
 </div>
 
-<!-- S8 DD2 — Green only ─────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 8 — DEEP DIVE 2
+     Edit: title, chips (project tags), Challenge/What I Did/Impact bullets
+     Image: put your screenshot in images/ and update src="images/dd2-platform-experience.png"
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s8">
   <div class="ddh">
     <div class="ddc"><span class="pill">Deep Dive 2 of 4</span><h2>Platform Experience & Management</h2></div>
@@ -505,14 +542,16 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Redesigned homepage with improved content hierarchy</li><li>Built Explore, Portfolio, and Share Policy flows end-to-end</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Easier product discovery and centralised policy visibility</li><li>Better user control and confidence post-purchase</li></ul></div>
     </div>
-    <div class="img-ph">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-      <div class="pt">App Screen</div><div class="ps">Add screenshot</div>
-    </div>
+    <!-- 📸 Drop your screenshot in images/ folder and set the filename below -->
+    <img class="slide-img" src="images/dd2-platform-experience.png" alt="Platform Experience screen">
   </div>
 </div>
 
-<!-- S9 DD3 — Purple only ─────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 9 — DEEP DIVE 3
+     Edit: title, chips (project tags), Challenge/What I Did/Impact bullets
+     Image: put your screenshot in images/ and update src="images/dd3-design-system.png"
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s9">
   <div class="ddh">
     <div class="ddc"><span class="pill">Deep Dive 3 of 4</span><h2>Design System & Visual Language</h2></div>
@@ -524,14 +563,16 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Built a reusable component library with tokens and standards</li><li>Defined a 3D icon style applied consistently across the product</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Improved product-wide visual consistency and cohesion</li><li>Faster execution and scalable foundation for future work</li></ul></div>
     </div>
-    <div class="img-ph">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-      <div class="pt">Design System</div><div class="ps">Add screenshot</div>
-    </div>
+    <!-- 📸 Drop your screenshot in images/ folder and set the filename below -->
+    <img class="slide-img" src="images/dd3-design-system.png" alt="Design System screenshot">
   </div>
 </div>
 
-<!-- S10 DD4 — Amber only ─────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 10 — DEEP DIVE 4
+     Edit: title, chips (project tags), Challenge/What I Did/Impact bullets
+     Image: put your screenshot in images/ and update src="images/dd4-enhancements.png"
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s10">
   <div class="ddh">
     <div class="ddc"><span class="pill">Deep Dive 4 of 4</span><h2>Enhancements & Reliability</h2></div>
@@ -543,14 +584,15 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Designed clear recovery flows for BBPS and payment errors</li><li>Improved edit-before-payment and update edge cases</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Reduced friction at critical payment and error moments</li><li>Improved reliability and strengthened user trust</li></ul></div>
     </div>
-    <div class="img-ph">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-      <div class="pt">App Screen</div><div class="ps">Add screenshot</div>
-    </div>
+    <!-- 📸 Drop your screenshot in images/ folder and set the filename below -->
+    <img class="slide-img" src="images/dd4-enhancements.png" alt="Enhancements screen">
   </div>
 </div>
 
-<!-- BREAKER C ────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 11 — SECTION BREAKER
+     Edit: section title and description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide breaker" id="s11">
   <div class="bn">03</div>
   <div class="bb">
@@ -561,7 +603,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S12 BEYOND NUMBERS — Green only ─── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 12 — IMPACT BEYOND NUMBERS
+     Edit: 4 card titles and descriptions (emoji optional)
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide" id="s12">
   <span class="pill">Reflection</span>
   <h2>Impact Beyond Numbers</h2>
@@ -573,7 +618,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- BREAKER D ────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 13 — SECTION BREAKER
+     Edit: section title and description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide breaker" id="s13">
   <div class="bn">04</div>
   <div class="bb">
@@ -584,7 +632,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S14 SELF-INITIATED — Blue only ──── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 14 — SELF-INITIATED WORK
+     Edit: slide title, 3 column headers, bullet items, "Built with" tags
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide" id="s14">
   <span class="pill">Self-Initiated</span>
   <h2>End-to-End Buying Journey Build</h2>
@@ -596,7 +647,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   <div class="tw"><span class="tl">Built with</span><span class="tt">OpenAI Codex</span><span class="tt">Claude</span></div>
 </div>
 
-<!-- BREAKER E ────────────────────────── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 15 — SECTION BREAKER
+     Edit: section title and description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide breaker" id="s15">
   <div class="bn">05</div>
   <div class="bb">
@@ -607,7 +661,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   </div>
 </div>
 
-<!-- S16 LOOKING AHEAD — White + Blue ── -->
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 16 — LOOKING AHEAD
+     Edit: 4 priority rows — title and description
+     ═══════════════════════════════════════════════════════════ -->
 <div class="slide" id="s16">
   <span class="pill">What's Next</span>
   <h2>Looking Ahead</h2>
