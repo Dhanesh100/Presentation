@@ -52,17 +52,48 @@
 body {
   background: #CDD3CC;
   font-family: 'Inter', sans-serif;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
-  overflow: hidden; user-select: none;
+  gap: 14px; padding: 18px;
+  overflow: auto; user-select: none;
+}
+
+.preview-shell {
+  width: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px;
+}
+
+.device-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px; border-radius: 999px;
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(13,26,12,.12);
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.device-btn {
+  border: 0; border-radius: 999px; background: transparent;
+  color: var(--ink-2); cursor: pointer;
+  font-family: inherit; font-size: 12px; font-weight: 600;
+  padding: 7px 13px; transition: background .14s, color .14s;
+}
+.device-btn:hover { background: rgba(30,113,255,.1); color: var(--Bdk); }
+.device-btn.active { background: var(--ink); color: white; }
+
+.stage-wrap {
+  width: calc(960px * var(--stage-scale, 1));
+  height: calc(540px * var(--stage-scale, 1));
+  position: relative; flex: 0 0 auto;
 }
 
 .stage {
-  position: relative;
+  position: absolute; left: 0; top: 0;
   width: 960px; height: 540px;
   border-radius: 14px; overflow: hidden;
   box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 20px 56px rgba(0,0,0,.16), 0 0 0 1px rgba(0,0,0,.05);
+  transform: scale(var(--stage-scale, 1));
+  transform-origin: top left;
 }
 
 /* ── Slide ─────────────────────────────── */
@@ -70,6 +101,7 @@ body {
   position: absolute; inset: 0;
   background: var(--white);
   display: flex; flex-direction: column;
+  justify-content: flex-start;
   padding: 48px 56px;
   opacity: 0; pointer-events: none;
   transform: translateX(20px);
@@ -94,15 +126,18 @@ h2 {
 h3 { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
 p  { font-size: 13.5px; line-height: 1.72; color: var(--ink-2); }
 
-/* ── Pill label ───────────────────────── */
-/* Ease-style: near-gray, understated */
+/* ── Slide label ─────────────────────── */
 .pill {
-  display: inline-flex;
-  background: #E6EBE6; color: #4A604A;
-  border-radius: 100px; padding: 4px 13px;
   font-size: 11px; font-weight: 500;
-  width: fit-content; margin-bottom: 14px;
+  color: var(--ink-3); white-space: nowrap;
+  flex-shrink: 0; padding-top: 6px;
 }
+.slide-top {
+  display: flex; align-items: flex-start;
+  gap: 16px; margin-bottom: 14px;
+}
+.slide-top h2  { flex: 1; }
+.slide-top .pill { order: 1; }
 
 /* ── Chip ─────────────────────────────── */
 .chip {
@@ -190,9 +225,9 @@ hr { border: none; border-top: 1px solid var(--rule); }
 }
 .sb { border-radius: 14px; padding: 24px 20px; }
 .sb:nth-child(1) { background: var(--B1); }
-.sb:nth-child(2) { background: var(--B2); }
-.sb:nth-child(3) { background: var(--B3); }
-.sb:nth-child(4) { background: var(--B4); }
+.sb:nth-child(2) { background: var(--B1); }
+.sb:nth-child(3) { background: var(--B1); }
+.sb:nth-child(4) { background: var(--B1); }
 .sb .n {
   font-family: 'Playfair Display', serif;
   font-size: 52px; font-weight: 700; line-height: 1;
@@ -204,6 +239,85 @@ hr { border: none; border-top: 1px solid var(--rule); }
 #s3 .or { display: flex; gap: 28px; }
 #s3 .oi { display: flex; align-items: baseline; gap: 7px; font-size: 13.5px; color: var(--ink-2); }
 #s3 .oi::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--B); flex-shrink: 0; display: inline-block; position: relative; top: -1px; }
+
+/* ══════════════════════════════════════
+   S-SNAP — METRICS SNAPSHOT
+   Color: Neutral / Purple highlights
+══════════════════════════════════════ */
+#ssnap { padding: 40px 56px 44px; }
+#ssnap .snap-body { margin-top: 14px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.snap-label {
+  font-size: 9.5px; font-weight: 700; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-3); margin-bottom: 7px;
+}
+.mxt { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mxt th {
+  font-size: 11px; font-weight: 600; color: var(--ink-3);
+  text-align: left; padding: 5px 8px 6px 0;
+  border-bottom: 1.5px solid var(--rule);
+}
+.mxt td {
+  font-size: 12.5px; color: var(--ink-2);
+  padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule);
+  vertical-align: middle; line-height: 1.38;
+}
+.mxt tr:last-child td { border-bottom: none; }
+.mxt td.mxt-area, .mxt th.mxt-area { font-weight: 600; color: var(--ink); }
+.mxt tr.mxt-hl td { background: var(--P1); }
+.mxt tr.mxt-hl td:first-child { border-radius: 6px 0 0 6px; }
+.mxt tr.mxt-hl td:last-child  { border-radius: 0 6px 6px 0; }
+.mxt-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 500;
+}
+.mxt-x   { color: #DC2626; }
+.mxt-up  { color: var(--Gdk); font-weight: 700; }
+.mxt-ok  { color: var(--Gdk); }
+.snap-conc {
+  margin-top: auto; padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  display: flex; gap: 10px;
+}
+.snap-conc-card {
+  flex: 1; border-radius: 10px; padding: 11px 14px;
+}
+.snap-conc-g { background: var(--G1); }
+.snap-conc-p { background: var(--P1); }
+.snap-conc-head { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+.snap-conc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.snap-conc-list li {
+  font-size: 12px; color: var(--ink-2); line-height: 1.42;
+  padding-left: 10px; position: relative;
+}
+.snap-conc-list li::before { content: '·'; position: absolute; left: 0; color: var(--ink-3); }
+
+/* ══════════════════════════════════════
+   S-CONC — CONCLUSION / TAKEAWAY
+   Color: Green + Purple two-panel
+══════════════════════════════════════ */
+#sconc { gap: 0; }
+#sconc .conc-sub {
+  font-size: 12px; color: var(--ink-3); margin-top: 6px; margin-bottom: 28px;
+}
+#sconc .conc-grid { display: flex; gap: 14px; }
+.conc-card {
+  flex: 1; border-radius: 16px; padding: 28px 28px 26px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.conc-card-g { background: var(--G1); border: 1px solid var(--G2); }
+.conc-card-p { background: var(--P1); border: 1px solid var(--P2); }
+.conc-head {
+  font-size: 16px; font-weight: 700; color: var(--ink);
+  display: flex; align-items: center; gap: 8px;
+}
+.conc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.conc-list li {
+  font-size: 13.5px; color: var(--ink-2); line-height: 1.5;
+  padding-left: 14px; position: relative;
+}
+.conc-list li::before { content: '–'; position: absolute; left: 0; color: var(--ink-3); }
+.conc-card-g .conc-list li::before { color: var(--Gdk); }
+.conc-card-p .conc-list li::before { color: var(--Pdk); }
 
 /* ══════════════════════════════════════
    YELLOW BREAKER
@@ -227,6 +341,17 @@ hr { border: none; border-top: 1px solid var(--rule); }
 .breaker h2 { font-size: 46px; line-height: 1.06; color: var(--ink); }
 .bd { font-size: 14px; color: rgba(0,0,0,.45); line-height: 1.65; max-width: 320px; }
 .bc { font-size: 13px; font-weight: 600; color: var(--ink); margin-top: 4px; }
+.meme {
+  width: 270px; margin-top: 18px; border-radius: 12px;
+  background: rgba(255,255,255,.72); border: 1px solid rgba(0,0,0,.1);
+  overflow: hidden; box-shadow: 0 10px 24px rgba(0,0,0,.08);
+}
+.meme-top {
+  background: var(--ink); color: white; padding: 7px 12px;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em;
+}
+.meme-body { padding: 13px 14px; font-size: 18px; line-height: 1.22; font-weight: 800; color: var(--ink); }
+.meme-caption { padding: 0 14px 13px; font-size: 11.5px; line-height: 1.45; color: rgba(0,0,0,.55); }
 
 /* ══════════════════════════════════════
    S5 — WORK COVERAGE
@@ -236,17 +361,27 @@ hr { border: none; border-top: 1px solid var(--rule); }
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   margin-top: 18px; flex: 1;
 }
-.cb { border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 5px; }
+.cb { border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 0; }
 #s5 .cb:nth-child(1) { background: var(--B1); }
-#s5 .cb:nth-child(2) { background: var(--B2); }
-#s5 .cb:nth-child(3) { background: var(--B3); }
-#s5 .cb:nth-child(4) { background: var(--B4); }
+#s5 .cb:nth-child(2) { background: var(--B1); }
+#s5 .cb:nth-child(3) { background: var(--B1); }
+#s5 .cb:nth-child(4) { background: var(--B1); }
 .cc {
   font-size: 10px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .1em; color: var(--Bdk); margin-bottom: 2px;
+  letter-spacing: .1em; color: var(--Bdk);
 }
-.cb h3 { font-size: 13.5px; }
-.cb p  { font-size: 13px; color: var(--Bdk); opacity: .7; margin-top: 4px; padding-top: 5px; border-top: 1px solid rgba(30,113,255,.12); }
+.cb p  { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-top: 16px; }
+.proj-chips {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-top: 30px; padding-top: 10px;
+  border-top: 1px solid rgba(30,113,255,.12);
+}
+.proj-chip {
+  font-size: 12.5px; font-weight: 600;
+  color: var(--Bdk); background: var(--B2);
+  padding: 4px 12px; border-radius: 100px;
+  letter-spacing: -.01em;
+}
 
 /* ══════════════════════════════════════
    DEEP DIVE SLIDES
@@ -255,9 +390,21 @@ hr { border: none; border-top: 1px solid var(--rule); }
 ══════════════════════════════════════ */
 .ddh { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
 .ddc { flex: 1; }
+.project-name { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.project-name span {
+  display: inline-flex; align-items: center;
+  color: var(--Bdk);
+  font-size: 14px; line-height: 1.25; font-weight: 700;
+}
+.project-name span + span::before {
+  content: '';
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(30,113,255,.35);
+  margin-right: 12px;
+}
 .ddl { display: grid; grid-template-columns: 1fr 196px; gap: 12px; flex: 1; }
-.ddp { border-radius: 14px; padding: 22px 24px; display: flex; flex-direction: column; }
-.dds + .dds { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(0,0,0,.07); }
+.ddp { padding: 4px 0; display: flex; flex-direction: column; }
+.dds + .dds { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
 .ddlb { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 6px; }
 .ddul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .ddul li { font-size: 13px; line-height: 1.6; color: var(--ink-2); display: flex; gap: 8px; }
@@ -265,11 +412,11 @@ hr { border: none; border-top: 1px solid var(--rule); }
 .ddul.w li::before { content: '→'; font-size: 11px; flex-shrink: 0; margin-top: 3px; }
 .ddul.i li::before { content: '✓'; font-size: 11px; flex-shrink: 0; margin-top: 3px; }
 
-#s7  { --dd-1:var(--B1); --dd-2:var(--B2); --dd-3:var(--B3); --dd-a:var(--B);   --dd-dk:var(--Bdk); --dd-cl:rgba(30,113,255,.4);  }
-#s8  { --dd-1:var(--G1); --dd-2:var(--G2); --dd-3:var(--G3); --dd-a:var(--G);   --dd-dk:var(--Gdk); --dd-cl:rgba(5,133,90,.4);    }
-#s9  { --dd-1:var(--P1); --dd-2:var(--P2); --dd-3:var(--P3); --dd-a:var(--P);   --dd-dk:var(--Pdk); --dd-cl:rgba(91,33,182,.35);  }
-#s10 { --dd-1:var(--A1); --dd-2:var(--A2); --dd-3:var(--A3); --dd-a:var(--A);   --dd-dk:var(--Adk); --dd-cl:rgba(146,64,14,.35);  }
-.dd .ddp                  { background: var(--dd-1); }
+#s7  { --dd-1:var(--B1); --dd-2:var(--B1); --dd-3:var(--B1); --dd-a:var(--B); --dd-dk:var(--Bdk); --dd-cl:rgba(30,113,255,.4); }
+#s8  { --dd-1:var(--B1); --dd-2:var(--B1); --dd-3:var(--B1); --dd-a:var(--B); --dd-dk:var(--Bdk); --dd-cl:rgba(30,113,255,.4); }
+#s9  { --dd-1:var(--B1); --dd-2:var(--B1); --dd-3:var(--B1); --dd-a:var(--B); --dd-dk:var(--Bdk); --dd-cl:rgba(30,113,255,.4); }
+#s10 { --dd-1:var(--B1); --dd-2:var(--B1); --dd-3:var(--B1); --dd-a:var(--B); --dd-dk:var(--Bdk); --dd-cl:rgba(30,113,255,.4); }
+.dd .ddp                  { background: none; }
 .dd .ddlb.c               { color: var(--dd-cl); }
 .dd .ddlb.w, .dd .ddlb.i  { color: var(--dd-dk); }
 .dd .ddul.w li::before,
@@ -277,7 +424,19 @@ hr { border: none; border-top: 1px solid var(--rule); }
 .dd .chip                 { background: var(--dd-1); color: var(--dd-dk); }
 .dd .img-ph               { background: var(--dd-2); border-color: var(--dd-3); color: var(--dd-dk); }
 .dd .img-ph .ps           { color: var(--dd-a); }
-.dd .pill                 { background: var(--dd-1); color: var(--dd-dk); }
+.dd .pill                 { color: var(--ink-3); }
+.dd-metric {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+}
+.dd-stat {
+  border-radius: 10px; background: rgba(255,255,255,.55);
+  padding: 8px 10px; border: 1px solid rgba(0,0,0,.06);
+}
+.dd-stat strong {
+  display: block; font-family: 'Playfair Display', serif;
+  font-size: 24px; line-height: 1; color: var(--dd-a); margin-bottom: 3px;
+}
+.dd-stat span { font-size: 10.5px; line-height: 1.35; color: var(--ink-2); display: block; }
 
 /* ══════════════════════════════════════
    S12 — BEYOND NUMBERS
@@ -288,12 +447,12 @@ hr { border: none; border-top: 1px solid var(--rule); }
   margin-top: 18px; flex: 1;
 }
 .bb2 { border-radius: 14px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
-#s12 .bb2:nth-child(1) { background: var(--G1); }
-#s12 .bb2:nth-child(2) { background: var(--G2); }
-#s12 .bb2:nth-child(3) { background: var(--G2); }
-#s12 .bb2:nth-child(4) { background: var(--G3); }
+#s12 .bb2:nth-child(1) { background: var(--B1); }
+#s12 .bb2:nth-child(2) { background: var(--B1); }
+#s12 .bb2:nth-child(3) { background: var(--B1); }
+#s12 .bb2:nth-child(4) { background: var(--B1); }
 .bi { font-size: 20px; margin-bottom: 2px; }
-.bb2 h3 { font-size: 14px; color: var(--Gdk); }
+.bb2 h3 { font-size: 14px; color: var(--Bdk); }
 .bb2 p  { font-size: 13px; color: var(--ink-2); }
 
 /* ══════════════════════════════════════
@@ -301,13 +460,15 @@ hr { border: none; border-top: 1px solid var(--rule); }
    Color: Blue family only
 ══════════════════════════════════════ */
 #s14 .sc {
-  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
   flex: 1; margin-top: 18px;
 }
 .scb { border-radius: 14px; padding: 22px 22px; display: flex; flex-direction: column; }
 #s14 .scb:nth-child(1) { background: var(--B1); }
-#s14 .scb:nth-child(2) { background: var(--B2); }
-#s14 .scb:nth-child(3) { background: var(--B3); }
+#s14 .wi-stack { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+#s14 .wi-stack .scb { flex: 1; }
+#s14 .wi-stack .scb:nth-child(1) { background: var(--B1); }
+#s14 .wi-stack .scb:nth-child(2) { background: var(--B1); }
 .slb { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--Bdk); margin-bottom: 14px; }
 .sul { list-style: none; display: flex; flex-direction: column; }
 .sul li { font-size: 13px; line-height: 1.68; color: var(--ink-2); padding: 8px 0; border-bottom: 1px solid rgba(30,113,255,.1); display: flex; gap: 9px; }
@@ -336,7 +497,7 @@ hr { border: none; border-top: 1px solid var(--rule); }
 .lr p  { font-size: 13.5px; color: var(--ink-3); }
 
 /* ── Nav ─────────────────────────────── */
-.controls { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; max-width: min(960px, 100%); }
 .nav-btn {
   width: 34px; height: 34px; border-radius: 50%;
   background: white; border: 1px solid #C8CEC8;
@@ -352,7 +513,7 @@ hr { border: none; border-top: 1px solid var(--rule); }
 .pip.yp.active { background: #D97706; width: 22px; }
 .pip:hover:not(.active) { background: #8A9A8A; }
 .ctr { font-size: 12px; color: #8A9A8A; min-width: 44px; }
-.kh  { position: fixed; bottom: 14px; right: 18px; font-size: 11px; color: #A8B2A8; display: flex; gap: 4px; align-items: center; }
+.kh  { font-size: 11px; color: #7F8C7F; display: flex; gap: 4px; align-items: center; flex-wrap: wrap; justify-content: center; }
 kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-size: 11px; color: #8A9A8A; background: white; font-family: inherit; }
 </style>
 <style id="fonts">
@@ -375,6 +536,15 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
 </style>
 </head>
 <body>
+<div class="preview-shell">
+<div class="device-bar" aria-label="Device preview controls">
+  <button class="device-btn active" data-device="fit" onclick="setDevice('fit')">Fit</button>
+  <button class="device-btn" data-device="desktop" onclick="setDevice('desktop')">Desktop</button>
+  <button class="device-btn" data-device="tablet" onclick="setDevice('tablet')">Tablet</button>
+  <button class="device-btn" data-device="mobile" onclick="setDevice('mobile')">Mobile</button>
+</div>
+
+<div class="stage-wrap" id="stageWrap">
 <div class="stage" id="stage">
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -421,27 +591,161 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════
-     SLIDE 3 — IMPACT SNAPSHOT
-     Edit: the 4 stat numbers/labels, and the 4 key outcomes
+     SLIDE 3 — METRICS SNAPSHOT
+     Edit: table rows and values
      ═══════════════════════════════════════════════════════════ -->
-<div class="slide" id="s3">
-  <span class="pill">Year at a Glance</span>
-  <h2>Impact Snapshot</h2>
-  <div class="sg">
-    <!-- EDIT: stat numbers and labels -->
-    <div class="sb"><div class="n">10+</div><div class="l">User journeys designed</div></div>
-    <div class="sb"><div class="n">6+</div><div class="l">Buying flows optimized</div></div>
-    <div class="sb"><div class="n">1</div><div class="l">Design system established</div></div>
-    <div class="sb"><div class="n">E2E</div><div class="l">End-to-end ownership</div></div>
+<div class="slide" id="ssnap">
+  <div class="slide-top">
+    <h2>Metrics Snapshot</h2>
+    <span class="pill">Data</span>
   </div>
-  <div class="ot">
-    <div class="ol">Key Outcomes</div>
-    <div class="or">
-      <!-- EDIT: key outcome bullets -->
-      <span class="oi">Simplified complex insurance journeys</span>
-      <span class="oi">Improved decision-making clarity</span>
-      <span class="oi">Built product-wide consistency</span>
-      <span class="oi">Covered full user lifecycle</span>
+
+  <div class="snap-body">
+
+    <!-- Table 1: Underperforming -->
+    <div>
+      <div class="snap-label">Underperforming Features</div>
+      <table class="mxt">
+        <colgroup>
+          <col style="width:26%">
+          <col style="width:14%">
+          <col style="width:16%">
+          <col style="width:18%">
+          <col style="width:26%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="mxt-area">Area</th>
+            <th>Users</th>
+            <th>% of Users</th>
+            <th>Gap</th>
+            <th>Final Insight</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mxt-area">Add Family Member</td>
+            <td>17.8/day</td>
+            <td>~2.5% of DAU</td>
+            <td><span class="mxt-badge"><span class="mxt-x">✕</span> Very low</span></td>
+            <td>Weak ecosystem growth</td>
+          </tr>
+          <tr>
+            <td class="mxt-area">Share Policy</td>
+            <td>3.5/day</td>
+            <td>~0.5% of DAU</td>
+            <td><span class="mxt-badge"><span class="mxt-x">✕</span> Near zero</span></td>
+            <td>No mental model</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table 2: What Moved -->
+    <div>
+      <div class="snap-label">Feature Impact · Aug–Nov → Nov–Mar</div>
+      <table class="mxt">
+        <colgroup>
+          <col style="width:26%">
+          <col style="width:15%">
+          <col style="width:15%">
+          <col style="width:18%">
+          <col style="width:26%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="mxt-area">Area</th>
+            <th>Before (Aug–Nov)</th>
+            <th>After (Nov–Mar)</th>
+            <th>Change</th>
+            <th>Final Insight</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="mxt-hl">
+            <td class="mxt-area">Add Policy</td>
+            <td>12</td>
+            <td>68</td>
+            <td><span class="mxt-badge mxt-up">↑ +467%</span></td>
+            <td>Strong discovery → users taking action</td>
+          </tr>
+          <tr>
+            <td class="mxt-area">KYP</td>
+            <td>107.8</td>
+            <td>488.2</td>
+            <td><span class="mxt-badge mxt-up">↑ +353% (~4.5x)</span></td>
+            <td>Highest value feature (68.7% users)</td>
+          </tr>
+          <tr>
+            <td class="mxt-area">Advisory</td>
+            <td>Low</td>
+            <td>77.1% users</td>
+            <td><span class="mxt-badge mxt-up">↑ Massive jump</span></td>
+            <td>Core decision driver now</td>
+          </tr>
+          <tr class="mxt-hl">
+            <td class="mxt-area">Quick Actions</td>
+            <td>—</td>
+            <td>834 users</td>
+            <td>121% of homepage</td>
+            <td>Repeat usage → action behavior built</td>
+          </tr>
+          <tr>
+            <td class="mxt-area">Scroll Depth (KYP at bottom)</td>
+            <td>—</td>
+            <td>68.7% reach</td>
+            <td><span class="mxt-badge mxt-ok">✓ Strong</span></td>
+            <td>Homepage length not a problem</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="snap-conc">
+      <div class="snap-conc-card snap-conc-g">
+        <div class="snap-conc-head">✅ Strong Foundation</div>
+        <ul class="snap-conc-list">
+          <li>Users <strong>discover + engage + act</strong></li>
+          <li>KYP &amp; Advisory driving <strong>real behavior change</strong></li>
+        </ul>
+      </div>
+      <div class="snap-conc-card snap-conc-p">
+        <div class="snap-conc-head">🎯 Focus Ahead</div>
+        <ul class="snap-conc-list">
+          <li>Push <strong>network-driven actions (Family, Share)</strong></li>
+          <li>Improve <strong>post-action nudges (after add / buy / KYP)</strong></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SLIDE 3B — CONCLUSION / TAKEAWAY
+     Edit: bullet points in each card
+     ═══════════════════════════════════════════════════════════ -->
+<div class="slide" id="sconc">
+  <div class="slide-top">
+    <h2>Homepage · Takeaway</h2>
+    <span class="pill">Summary</span>
+  </div>
+  <p class="conc-sub">What's working and where the next push should go</p>
+  <div class="conc-grid">
+    <div class="conc-card conc-card-g">
+      <div class="conc-head">✅ Strong Foundation</div>
+      <ul class="conc-list">
+        <li>Users <strong>discover + engage + act</strong></li>
+        <li>KYP &amp; Advisory driving <strong>real behavior change</strong></li>
+      </ul>
+    </div>
+    <div class="conc-card conc-card-p">
+      <div class="conc-head">🎯 Focus Ahead</div>
+      <ul class="conc-list">
+        <li>Push <strong>network-driven actions (Family, Share)</strong></li>
+        <li>Improve <strong>post-action nudges (after add / buy / KYP)</strong></li>
+      </ul>
     </div>
   </div>
 </div>
@@ -457,6 +761,7 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
     <h2>Scope of Work</h2>
     <div class="bd">Four distinct areas — buying journeys, platform experience, design system, and lifecycle management.</div>
     <div class="bc">Overview →</div>
+    <div class="meme"><div class="meme-top">Meme break</div><div class="meme-body">Me opening the yearly scope</div><div class="meme-caption">"Okay, so this became more than one flow."</div></div>
   </div>
 </div>
 
@@ -470,23 +775,40 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   <div class="cg">
     <div class="cb">
       <div class="cc">Buying Journeys</div>
-      <h3>Motor · Super Top-up · Hospicash · PA / CI</h3>
       <p>Simplified and structured purchase flows</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Motor</span>
+        <span class="proj-chip">Super Top-up</span>
+        <span class="proj-chip">Hospicash</span>
+        <span class="proj-chip">PA / CI</span>
+      </div>
     </div>
     <div class="cb">
       <div class="cc">Platform Experience</div>
-      <h3>Homepage 2.0 · Explore · Portfolio · Share Policy</h3>
       <p>Improved discovery and policy management</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Homepage 2.0</span>
+        <span class="proj-chip">Explore</span>
+        <span class="proj-chip">Portfolio</span>
+        <span class="proj-chip">Share Policy</span>
+      </div>
     </div>
     <div class="cb">
       <div class="cc">System & Design</div>
-      <h3>Design System · 3D Icon Style</h3>
       <p>Enabled scalability and visual consistency</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Design System</span>
+        <span class="proj-chip">3D Icon Style</span>
+      </div>
     </div>
     <div class="cb">
       <div class="cc">Lifecycle & Retention</div>
-      <h3>Subscription · Delete Account · Surrender Policy</h3>
       <p>Covered end-to-end user lifecycle</p>
+      <div class="proj-chips">
+        <span class="proj-chip">Subscription</span>
+        <span class="proj-chip">Delete Account</span>
+        <span class="proj-chip">Surrender Policy</span>
+      </div>
     </div>
   </div>
 </div>
@@ -502,6 +824,7 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
     <h2>Key Work<br/>Deep Dives</h2>
     <div class="bd">Four major areas — challenge, approach, and impact.</div>
     <div class="bc">4 deep dives →</div>
+    <div class="meme"><div class="meme-top">Meme break</div><div class="meme-body">Deep dive mode: on</div><div class="meme-caption">"Let me show the receipts, but make it readable."</div></div>
   </div>
 </div>
 
@@ -512,12 +835,11 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
      ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s7">
   <div class="ddh">
-    <div class="ddc"><span class="pill">Deep Dive 1 of 4</span><h2>Buying Journey Optimization</h2></div>
-    <div class="chips" style="margin-top:6px"><span class="chip">Motor</span><span class="chip">Super Top-up</span><span class="chip">Hospicash</span><span class="chip">Health</span></div>
+    <div class="ddc"><span class="pill">Deep Dive 1 of 4</span><h2>Buying Journey Optimization</h2><div class="project-name"><span>Motor</span><span>Super Top-up</span><span>Hospicash</span><span>PA / CI</span></div></div>
   </div>
   <div class="ddl">
     <div class="ddp">
-      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Complex, multi-step decision-making with no clear flow</li><li>High cognitive load — users dropped off before purchase</li></ul></div>
+      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Users had to make complex insurance decisions across many steps</li><li>Important choices needed clearer guidance before purchase</li></ul></div>
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Redesigned flows into structured, guided step-by-step journeys</li><li>Standardised patterns across all buying flows</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Reduced cognitive load and decision fatigue</li><li>Consistent, reusable patterns across all products</li></ul></div>
     </div>
@@ -533,14 +855,13 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
      ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s8">
   <div class="ddh">
-    <div class="ddc"><span class="pill">Deep Dive 2 of 4</span><h2>Platform Experience & Management</h2></div>
-    <div class="chips" style="margin-top:6px"><span class="chip">Homepage 2.0</span><span class="chip">Explore</span><span class="chip">Portfolio</span><span class="chip">Share</span></div>
+    <div class="ddc"><span class="pill">Deep Dive 2 of 4</span><h2>Platform Experience & Management</h2><div class="project-name"><span>Homepage 2.0</span><span>Explore</span><span>Portfolio</span><span>Share Policy</span></div></div>
   </div>
   <div class="ddl">
     <div class="ddp">
-      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Fragmented product discovery with no clear navigation</li><li>Limited visibility and control over policies post-purchase</li></ul></div>
-      <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Redesigned homepage with improved content hierarchy</li><li>Built Explore, Portfolio, and Share Policy flows end-to-end</li></ul></div>
-      <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Easier product discovery and centralised policy visibility</li><li>Better user control and confidence post-purchase</li></ul></div>
+      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Users often arrived without knowing the exact task they wanted to complete</li><li>Discovery and policy actions needed to feel easier from one place</li></ul></div>
+      <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Redesigned homepage to support exploration plus see-and-act actions</li><li>Built Explore, Portfolio, and Share Policy flows end-to-end</li></ul></div>
+      <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Homepage became a clearer entry point for discovery and quick actions</li><li>Better user control and confidence post-purchase</li></ul><div class="dd-metric"><div class="dd-stat"><strong>36%</strong><span>Insurance app bottom-nav benchmark</span></div><div class="dd-stat"><strong>42%</strong><span>Our bottom navigation contribution</span></div></div></div>
     </div>
     <!-- 📸 Drop your screenshot in images/ folder and set the filename below -->
     <img class="slide-img" src="images/dd2-platform-experience.png" alt="Platform Experience screen">
@@ -554,12 +875,11 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
      ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s9">
   <div class="ddh">
-    <div class="ddc"><span class="pill">Deep Dive 3 of 4</span><h2>Design System & Visual Language</h2></div>
-    <div class="chips" style="margin-top:6px"><span class="chip">Design System</span><span class="chip">3D Icons</span></div>
+    <div class="ddc"><span class="pill">Deep Dive 3 of 4</span><h2>Design System & Visual Language</h2><div class="project-name"><span>Design System</span><span>3D Icon Style</span></div></div>
   </div>
   <div class="ddl">
     <div class="ddp">
-      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Inconsistent UI across the product — no shared visual language</li><li>Slow design execution with no reusable component library</li></ul></div>
+      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Teams were solving similar UI patterns in different ways over time</li><li>Reusable foundations were needed to make delivery easier and more consistent</li></ul></div>
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Built a reusable component library with tokens and standards</li><li>Defined a 3D icon style applied consistently across the product</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Improved product-wide visual consistency and cohesion</li><li>Faster execution and scalable foundation for future work</li></ul></div>
     </div>
@@ -575,12 +895,11 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
      ═══════════════════════════════════════════════════════════ -->
 <div class="slide dd" id="s10">
   <div class="ddh">
-    <div class="ddc"><span class="pill">Deep Dive 4 of 4</span><h2>Enhancements & Reliability</h2></div>
-    <div class="chips" style="margin-top:6px"><span class="chip">BBPS Fail</span><span class="chip">Edit Before Payment</span><span class="chip">Updates</span></div>
+    <div class="ddc"><span class="pill">Deep Dive 4 of 4</span><h2>Enhancements & Reliability</h2><div class="project-name"><span>BBPS Fail</span><span>Edit Before Payment</span><span>Product Updates</span></div></div>
   </div>
   <div class="ddl">
     <div class="ddp">
-      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Unhandled failure states creating trust gaps at critical moments</li><li>Users unable to correct details before completing payment</li></ul></div>
+      <div class="dds"><div class="ddlb c">Challenge</div><ul class="ddul c"><li>Users needed clearer recovery paths during critical payment moments</li><li>Small correction needs near payment had a high emotional cost</li></ul></div>
       <div class="dds"><div class="ddlb w">What I Did</div><ul class="ddul w"><li>Designed clear recovery flows for BBPS and payment errors</li><li>Improved edit-before-payment and update edge cases</li></ul></div>
       <div class="dds"><div class="ddlb i">Impact</div><ul class="ddul i"><li>Reduced friction at critical payment and error moments</li><li>Improved reliability and strengthened user trust</li></ul></div>
     </div>
@@ -600,6 +919,7 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
     <h2>Impact &<br/>Reflection</h2>
     <div class="bd">Beyond metrics — the qualitative impact on product, experience, and thinking maturity.</div>
     <div class="bc">What changed →</div>
+    <div class="meme"><div class="meme-top">Meme break</div><div class="meme-body">Numbers are cool</div><div class="meme-caption">"But did the product feel easier? Also yes."</div></div>
   </div>
 </div>
 
@@ -629,6 +949,7 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
     <h2>Self-Initiated<br/>Work</h2>
     <div class="bd">Going beyond the role — building a real frontend to bridge design and engineering.</div>
     <div class="bc">Initiative →</div>
+    <div class="meme"><div class="meme-top">Meme break</div><div class="meme-body">Designer opens VS Code</div><div class="meme-caption">"This is fine. Actually, this is useful."</div></div>
   </div>
 </div>
 
@@ -641,8 +962,10 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
   <h2>End-to-End Buying Journey Build</h2>
   <div class="sc">
     <div class="scb"><div class="slb">What</div><ul class="sul"><li>Built PA buying journey as a working frontend</li><li>Used OpenAI Codex and Claude for implementation</li><li>Functional prototype, not just a mockup</li></ul></div>
-    <div class="scb"><div class="slb">Why</div><ul class="sul"><li>Bridge the gap between Design and Development</li><li>Validate feasibility of designs in real code</li><li>Understand engineering constraints first-hand</li></ul></div>
-    <div class="scb"><div class="slb">Impact</div><ul class="sul"><li>More dev-aware, implementation-ready designs</li><li>Faster team decisions on complex edge cases</li><li>Significantly stronger design–dev handoff</li></ul></div>
+    <div class="wi-stack">
+      <div class="scb"><div class="slb">Why</div><ul class="sul"><li>Bridge design and development thinking</li><li>Validate real feasibility early</li></ul></div>
+      <div class="scb"><div class="slb">Impact</div><ul class="sul"><li>More implementation-ready design decisions</li></ul></div>
+    </div>
   </div>
   <div class="tw"><span class="tl">Built with</span><span class="tt">OpenAI Codex</span><span class="tt">Claude</span></div>
 </div>
@@ -658,6 +981,7 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
     <h2>Looking<br/>Ahead</h2>
     <div class="bd">Four priorities for the year ahead — data, optimisation, scale, and clarity.</div>
     <div class="bc">Next year →</div>
+    <div class="meme"><div class="meme-top">Meme break</div><div class="meme-body">New year, same ambition</div><div class="meme-caption">"This time with more data and fewer assumptions."</div></div>
   </div>
 </div>
 
@@ -677,25 +1001,53 @@ kbd  { border: 1px solid #CDD4CD; border-radius: 4px; padding: 2px 6px; font-siz
 </div>
 
 </div>
+</div>
 
 <div class="controls">
   <button class="nav-btn" id="prevBtn" disabled onclick="navigate(-1)">&#8592;</button>
   <div class="pips" id="pips"></div>
   <button class="nav-btn" id="nextBtn" onclick="navigate(1)">&#8594;</button>
-  <span class="ctr" id="ctr">1 / 16</span>
+  <span class="ctr" id="ctr">1 / 15</span>
 </div>
 <div class="kh"><kbd>←</kbd><kbd>→</kbd>&nbsp;navigate &nbsp;·&nbsp;<kbd>Space</kbd>&nbsp;next</div>
+</div>
 
 <script>
-const T=16,BP=new Set([4,6,11,13,15]);
+const BASE_W=960,BASE_H=540;
+let device='fit';
+const slides=[...document.querySelectorAll('.slide')],T=slides.length;
 let c=1,b=false;
 const pe=document.getElementById('pips');
-for(let i=1;i<=T;i++){const p=document.createElement('div');p.className='pip'+(BP.has(i)?' yp':'')+(i===1?' active':'');p.dataset.s=i;p.onclick=()=>go(i);pe.appendChild(p);}
-function go(n){if(b||n===c||n<1||n>T)return;b=true;const f=document.getElementById('s'+c),t=document.getElementById('s'+n);f.classList.add('exit');setTimeout(()=>f.classList.remove('active','exit'),220);setTimeout(()=>{t.classList.add('active');b=false;},80);c=n;sy();}
+slides.forEach((s,i)=>{const p=document.createElement('div');p.className='pip'+(s.classList.contains('breaker')?' yp':'')+(i===0?' active':'');p.dataset.s=i+1;p.onclick=()=>go(i+1);pe.appendChild(p);});
+function go(n){if(b||n===c||n<1||n>T)return;b=true;const f=slides[c-1],t=slides[n-1];f.classList.add('exit');setTimeout(()=>f.classList.remove('active','exit'),220);setTimeout(()=>{t.classList.add('active');b=false;},80);c=n;sy();}
 function navigate(d){go(c+d);}
 function sy(){document.getElementById('ctr').textContent=c+' / '+T;document.getElementById('prevBtn').disabled=c===1;document.getElementById('nextBtn').disabled=c===T;document.querySelectorAll('.pip').forEach(p=>p.classList.toggle('active',+p.dataset.s===c));}
+function availableScale(){
+  const controls=document.querySelector('.controls'),bar=document.querySelector('.device-bar'),hint=document.querySelector('.kh');
+  const used=(controls?.offsetHeight||0)+(bar?.offsetHeight||0)+(hint?.offsetHeight||0)+80;
+  return Math.max(.2,Math.min((innerWidth-36)/BASE_W,(innerHeight-used)/BASE_H,1));
+}
+function presetScale(){
+  const widths={desktop:960,tablet:768,mobile:390};
+  if(device==='fit')return availableScale();
+  return Math.min(widths[device]/BASE_W,availableScale());
+}
+function applyScale(){document.documentElement.style.setProperty('--stage-scale',presetScale().toFixed(4));}
+function setDevice(next){
+  device=next;
+  document.querySelectorAll('.device-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.device===device));
+  applyScale();
+}
+document.querySelectorAll('.slide-img').forEach(img=>img.addEventListener('error',()=>{const ph=document.createElement('div');ph.className='img-ph';ph.innerHTML='<div class="pt">Screenshot placeholder</div><div class="ps">Add '+img.getAttribute('src')+'</div>';img.replaceWith(ph);}));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();navigate(1);}if(e.key==='ArrowLeft'){e.preventDefault();navigate(-1);}});
+let tx=0;
+const st=document.getElementById('stage');
+st.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+st.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40){navigate(dx<0?1:-1);}},{passive:true});
+addEventListener('resize',applyScale);
+applyScale();
 sy();
+document.querySelectorAll(".pill").forEach(pill=>{const h2=pill.nextElementSibling;if(h2&&h2.tagName==="H2"){const w=document.createElement("div");w.className="slide-top";pill.parentNode.insertBefore(w,pill);w.appendChild(pill);w.appendChild(h2);}});
 </script>
 </body>
 </html>
