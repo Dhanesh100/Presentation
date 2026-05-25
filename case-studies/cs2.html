@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Portfolio &amp; Engagement System — CoverSure portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="crumbs"><a href="index.html">CoverSure portfolio</a> <span>·</span> Case study 2 of 5 <span>·</span> <strong>Deep dive</strong></div>
+    <div class="meta">~5 min read</div>
+  </header>
+
+  <!-- 1. Hero -->
+  <section class="section text-col">
+    <p class="eyebrow">Case study 2 · Deep dive</p>
+    <h1 class="display">Most insurance apps show you what they sold you. We showed users their whole protection.</h1>
+    <p class="subhead">First multi-insurer family insurance portfolio in India — designed as the retention engine of the product, not a place to store documents.</p>
+
+    <div class="bars">
+      <span class="bar on"><span class="dot"></span>Add Policy</span>
+      <span class="bar on"><span class="dot"></span>Buy Policy</span>
+      <span class="bar on"><span class="dot"></span>Check Risk Score</span>
+      <span class="bar"><span class="dot"></span>Share Policy</span>
+    </div>
+
+    <p class="kicker">What this case study proves: behavioral retention design, multi-insurer category thinking.</p>
+
+    <div class="callout">
+      <p>The category-defining claim: <strong>this is the first multi-insurer family insurance portfolio in India</strong> — with native Add, Share, Sync, and contextual Buy. Other apps only show you policies you bought from them. CoverSure shows your whole protection.</p>
+    </div>
+  </section>
+
+  <!-- 2. Why no Indian insurance app had a portfolio -->
+  <section class="section text-col">
+    <h2 class="hook">Why no Indian insurance app had a real portfolio.</h2>
+    <p>Audit any insurance app on the App Store today — ACKO, Digit, Policybazaar, Ditto, GoDigit, PhonePe Insure, Plum.</p>
+    <p>Every one of them only shows policies you <strong>bought from them</strong>. Single-insurer view. No multi-provider aggregation. No family. No share.</p>
+    <p>But Indian users have policies across three to five insurers — health from one, motor from another, term from a third, super-topup somewhere else. There was no single place to see your protection.</p>
+    <p>The "portfolio" category in Indian insurance didn't exist until CoverSure built it.</p>
+
+    <div class="viz">
+      <p>Side-by-side comparison: a typical competitor app's home (single-insurer policy list, sparse, transactional) next to CoverSure's portfolio (multi-insurer, person-tabbed, action-rich). Mark the difference visually.</p>
+    </div>
+  </section>
+
+  <!-- 3. Pantry metaphor -->
+  <section class="section text-col">
+    <h2 class="hook">If the homepage is a fridge, the portfolio is the pantry.</h2>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h3>Each shelf is a person</h3>
+        <p style="margin:0;">You don't organize a pantry by product category. You organize it by who eats what. Same with insurance — you organize coverage by who it protects.</p>
+      </div>
+      <div class="card">
+        <h3>Each item is a policy</h3>
+        <p style="margin:0;">Some are running low. Some are expiring. Some are missing entirely. You can see the whole stock at a glance, and you know exactly what to grab next.</p>
+      </div>
+      <div class="card">
+        <h3>The bottom of the shelf is the shopping list</h3>
+        <p style="margin:0;">When you notice something's missing, you don't go to a different room to add it. The action lives where the gap is. That's <em>Contextual Buy-Add</em>.</p>
+      </div>
+      <div class="card">
+        <h3>Family shares the same shelf</h3>
+        <p style="margin:0;">When someone needs the medicine, anyone in the family can find it. Sharing isn't a separate feature — it's how the pantry already works.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Person-as-anchor -->
+  <section class="section text-col">
+    <h2 class="hook">Family-first, not policy-first.</h2>
+    <p class="lede">Every policy lives under a person. Every action attaches to that person.</p>
+    <p>Most insurance interfaces start with the policy — "your policies," "your documents." We started with the human being protected.</p>
+    <p>Open the portfolio. You see <strong>person tabs</strong> at the top. Each tab is a real human in your life — you, your partner, your parent, your child. Inside each tab is everything that protects that person, regardless of which insurer issued it.</p>
+
+    <div class="viz">
+      <p>Portfolio screen with horizontal person tabs at the top — 3-4 tabs (You, Partner, Mom, Daughter). The active tab shows the policies for that person, with each policy card labeled by insurer logo and product type. Show the <em>Contextual Buy-Add</em> section visible at the bottom of the active person.</p>
+    </div>
+
+    <p>This isn't a UI choice. It's the <strong>mental model</strong>. Once we anchored everything to identity instead of transaction, every other decision — Add, Share, Buy, Risk — got easier to design.</p>
+  </section>
+
+  <!-- 5. State-aware sections -->
+  <section class="section text-col">
+    <h2 class="hook">A portfolio that changes shape as you use it.</h2>
+    <p>The portfolio doesn't look the same to two different users. It evolves with the user's protection state.</p>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h3>Empty</h3>
+        <p style="margin:0;">No policies yet. The whole surface invites you to add — gently, not aggressively. The Risk Score appears as the next-best alternative.</p>
+      </div>
+      <div class="card">
+        <h3>Partial</h3>
+        <p style="margin:0;">A few policies in, more to come. The portfolio nudges toward completion — "add motor," "add term life" — based on what's already there.</p>
+      </div>
+      <div class="card">
+        <h3>Complete</h3>
+        <p style="margin:0;">All documents in. The portfolio shifts focus — protection gaps, expiring renewals, family additions, sharing.</p>
+      </div>
+      <div class="card">
+        <h3>Family-shared</h3>
+        <p style="margin:0;">When others are added, the portfolio becomes a family map. Risk score becomes a household number, not a personal one.</p>
+      </div>
+    </div>
+
+    <div class="viz">
+      <p>Four small portfolio screens side by side — Empty, Partial, Complete, Family-shared. Same surface, four different "moods." This is the visual proof of state-awareness.</p>
+    </div>
+  </section>
+
+  <!-- 6. Contextual Buy-Add -->
+  <section class="section text-col">
+    <h2 class="hook">The action belongs where the gap is.</h2>
+    <p class="lede">I named this pattern <em>Contextual Buy-Add</em>.</p>
+    <p>At the bottom of every person's portfolio sits a small section — <strong>Buy</strong> and <strong>Add</strong> — tuned to that person's specific gaps.</p>
+    <p>If your child has no health cover, the section shows you health products available for kids. If your father's term life is expiring, it surfaces renewal. If you have a motor policy but no engine protection, it surfaces that.</p>
+    <p>The user never has to leave the portfolio to act. The product comes to them, where the gap actually exists.</p>
+
+    <div class="viz">
+      <p>Close-up of the Contextual Buy-Add section — bottom of a person's portfolio. Two cards: a Buy card showing a relevant product, and an Add card showing the most likely missing policy type. Both feel calm and contextual, not aggressive.</p>
+    </div>
+
+    <div class="callout">
+      <p>Defensible first: <strong>no other Indian insurance app embeds buy/add inside a portfolio surface</strong> — because no other app has a multi-insurer portfolio surface to embed it in. The pattern is trivially first because the category is.</p>
+    </div>
+  </section>
+
+  <!-- 7. Risk Score loop -->
+  <section class="section text-col">
+    <h2 class="hook">A reason to come back next month.</h2>
+    <p>Insurance loses you the moment the policy is uploaded. Without a reason to return, users disappear.</p>
+    <p>The <strong>Coverage Risk Score</strong> is that reason. It's a loop, not a number.</p>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h3>1. Check</h3>
+        <p style="margin:0;">User opens the portfolio. The Risk Score is right there, current, slightly different from last visit.</p>
+      </div>
+      <div class="card">
+        <h3>2. See gap</h3>
+        <p style="margin:0;">The score breaks down where protection is thin — uncovered family member, low term life cover, no critical illness.</p>
+      </div>
+      <div class="card">
+        <h3>3. Act</h3>
+        <p style="margin:0;">The user can act in the same surface — add a policy, buy through the contextual section, share with family.</p>
+      </div>
+      <div class="card">
+        <h3>4. Score updates</h3>
+        <p style="margin:0;">The score reflects the change. The loop closes. The user comes back to check it again next month.</p>
+      </div>
+    </div>
+
+    <p>The score is the metaphor of the pantry made numerical — a single glance that tells the user how stocked their protection actually is.</p>
+  </section>
+
+  <!-- 8. Organic entry points -->
+  <section class="section text-col">
+    <h2 class="hook">No banners. Just moments.</h2>
+    <p>Every other insurance app puts banners on the home screen. Sale banners, festival offers, "Buy now!" carousels.</p>
+    <p>Banners create fatigue. Users learn to scroll past them within a session.</p>
+    <p>I argued for the opposite: <strong>contextual entry points</strong>. Surfaces that appear when the user's state actually warrants them — an expiring policy nudge inside the portfolio, a missing-person prompt when the user adds a family member, a CoverRisk callout when a gap widens.</p>
+    <p>Discovery became a function of <em>relevance</em>, not airtime.</p>
+
+    <div class="viz">
+      <p>3-4 small annotations: an expiring nudge inside a person's policy details, a "you haven't added Mom yet" card after a partner is added, a Risk Score insight that surfaces when a new gap appears. Show as floating callouts on portfolio screens.</p>
+    </div>
+  </section>
+
+  <!-- 9. Outcomes -->
+  <section class="section text-col">
+    <h2 class="hook">The portfolio became the place users actually went.</h2>
+    <p>After launch, the portfolio shifted from a passive document store to the most-touched surface in the app.</p>
+
+    <div class="outcome-strip">
+      <span class="pill">Add Policy ~6-7×</span>
+      <span class="pill">Add Family ~4-5×</span>
+      <span class="pill">CoverRisk ~1.5×</span>
+    </div>
+
+    <p>Add Family at <strong>~4-5×</strong> is the strongest single piece of evidence for the person-as-anchor mental model. When you organize protection by human, users start adding humans.</p>
+    <p>Add Policy at <strong>~6-7×</strong> shows the contextual entry points worked — users now had reasons to bring the rest of their insurance into CoverSure.</p>
+    <p>CoverRisk at <strong>~1.5×</strong> is modest by comparison, but it's the loop that makes the rest stick. Users who check it return.</p>
+
+    <p class="kicker">Daily active user ranges, before vs after the portfolio redesign. Specific exact numbers are confidential; ranges and multipliers shown.</p>
+  </section>
+
+  <!-- Connect panel -->
+  <section class="text-col">
+    <div class="connect">
+      <h3>Where this connects</h3>
+      <div class="connect-grid">
+        <a href="cs1.html" class="connect-link">
+          <span class="num">CASE STUDY 1</span>
+          <h4>CoverSure Ecosystem</h4>
+          <p>The hub that points users into the portfolio in the first place.</p>
+        </a>
+        <a href="cs3.html" class="connect-link">
+          <span class="num">CASE STUDY 3</span>
+          <h4>Trust Infrastructure</h4>
+          <p>The artifacts that make the portfolio's promises feel safe — sync, missing fields, policy details, share.</p>
+        </a>
+        <a href="cs4.html" class="connect-link">
+          <span class="num">CASE STUDY 4</span>
+          <h4>Buying Journeys</h4>
+          <p>Where the Contextual Buy-Add section sends a user when they decide to buy.</p>
+        </a>
+        <a href="cs5.html" class="connect-link">
+          <span class="num">CASE STUDY 5</span>
+          <h4>Visual System</h4>
+          <p>The action hierarchy and visual language that lets a state-aware surface feel calm, not chaotic.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cs-footer">
+    <p>Built at CoverSure with the product, engineering, and design team.</p>
+    <p style="margin-top: 8px;"><a href="index.html">← Back to portfolio</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
