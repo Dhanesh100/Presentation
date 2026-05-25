@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing Insurance Buying Journeys — CoverSure portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="crumbs"><a href="index.html">CoverSure portfolio</a> <span>·</span> Case study 4 of 5 <span>·</span> <strong>Deep dive</strong></div>
+    <div class="meta">~5 min read</div>
+  </header>
+
+  <!-- 1. Hero -->
+  <section class="section text-col">
+    <p class="eyebrow">Case study 4 · Deep dive</p>
+    <h1 class="display">CoverSure had never sold insurance fully online before. Then we launched six buying journeys at once.</h1>
+    <p class="subhead">Not one flow. A reusable buying pattern, then six product specializations on top of it.</p>
+
+    <div class="bars">
+      <span class="bar"><span class="dot"></span>Add Policy</span>
+      <span class="bar on"><span class="dot"></span>Buy Policy</span>
+      <span class="bar"><span class="dot"></span>Check Risk Score</span>
+      <span class="bar"><span class="dot"></span>Share Policy</span>
+    </div>
+
+    <p class="kicker">What this case study proves: scalable framework thinking, conversion craft, zero-to-one ownership.</p>
+
+    <div class="callout">
+      <p>This is the only case study with a <strong>"first within CoverSure"</strong> claim. Online buying — fully native, no call-back required — was a category we built from zero.</p>
+    </div>
+  </section>
+
+  <!-- 2. The constraint -->
+  <section class="section text-col">
+    <h2 class="hook">No prior flow. No pattern library. Six products. One launch.</h2>
+    <p>The constraint set the design strategy.</p>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h3>No prior version</h3>
+        <p style="margin:0;">CoverSure had only sold insurance via call-backs and offline channels. There was no existing buying flow to fork from, no internal screen library to reuse.</p>
+      </div>
+      <div class="card">
+        <h3>Six product economics</h3>
+        <p style="margin:0;">Motor, Super-topup, HospiCash, Personal Accident, Critical Illness, Hospital Expenses. Six different rate logics, six regulatory profiles, six different things a buyer needs to understand.</p>
+      </div>
+      <div class="card">
+        <h3>One launch window</h3>
+        <p style="margin:0;">All six had to launch in coordinated phases. We couldn't afford to design six bespoke flows.</p>
+      </div>
+      <div class="card">
+        <h3>One trust standard</h3>
+        <p style="margin:0;">Whether someone bought a 30-day HospiCash plan or a multi-year Critical Illness policy, the trust signals had to feel identical.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Anchor metaphor -->
+  <section class="section text-col">
+    <h2 class="hook">Like a guided checkout that knows what you're buying.</h2>
+    <p class="lede">Buying car insurance shouldn't feel different from buying critical illness — except for the parts that genuinely should.</p>
+    <p>An e-commerce checkout has the same skeleton whether you're buying a phone or a sofa: the cart, the address, the payment, the confirmation. What changes is the product-specific input — color, size, delivery date, configuration.</p>
+    <p>I designed the buying experience the same way: <strong>one skeleton, six specializations</strong>. The buyer's mental model stays the same across products. Only the parts that genuinely have to differ — the inputs that depend on what you're insuring — actually do.</p>
+  </section>
+
+  <!-- 4. Pattern -->
+  <section class="section text-col">
+    <h2 class="hook">The pattern lives behind every product.</h2>
+    <p>Seven stages. Same order, every time. The buyer always knows where they are and what comes next.</p>
+
+    <div class="pattern">
+      <div class="step"><span class="num">01</span>Discovery</div>
+      <div class="step"><span class="num">02</span>Eligibility</div>
+      <div class="step"><span class="num">03</span>Quote</div>
+      <div class="step"><span class="num">04</span>Personalize</div>
+      <div class="step"><span class="num">05</span>KYC</div>
+      <div class="step"><span class="num">06</span>Payment</div>
+      <div class="step"><span class="num">07</span>Post-purchase</div>
+    </div>
+
+    <div class="card-grid cols-2">
+      <div class="card"><h3>Discovery</h3><p style="margin:0;">User finds the product, often from the Contextual Buy-Add inside the portfolio.</p></div>
+      <div class="card"><h3>Eligibility</h3><p style="margin:0;">Quick filter — age, location, basic conditions. Honest about what's not available.</p></div>
+      <div class="card"><h3>Quote</h3><p style="margin:0;">A real, defensible price within seconds. No fake urgency, no hidden inclusions.</p></div>
+      <div class="card"><h3>Personalize</h3><p style="margin:0;">Sliders, options, riders. The product-specific surface — the only place the six products genuinely diverge.</p></div>
+      <div class="card"><h3>KYC</h3><p style="margin:0;">Re-using identity from the portfolio. The fewest possible new fields.</p></div>
+      <div class="card"><h3>Payment</h3><p style="margin:0;">Native payment, no redirect. Receipt land in the portfolio, not the email.</p></div>
+    </div>
+  </section>
+
+  <!-- 5. Six specializations -->
+  <section class="section text-col">
+    <h2 class="hook">Six products. Six different "Personalize" surfaces.</h2>
+    <p>The pattern stays. The product-specific input — Stage 4, "Personalize" — is where each product owned its own surface.</p>
+
+    <div class="product-grid">
+      <div class="product-tile">
+        <h4>Motor</h4>
+        <p>Vehicle context — registration parsing, IDV slider, NCB capture, addon stacking (engine protect, zero-dep, RSA).</p>
+      </div>
+      <div class="product-tile">
+        <h4>Super-topup</h4>
+        <p>Existing-cover stacking — show the user how the new layer sits on top of their current health policy. Numerically literal.</p>
+      </div>
+      <div class="product-tile">
+        <h4>HospiCash</h4>
+        <p>Daily-cash slider — pick a per-day amount and see the corresponding annual premium update in real time.</p>
+      </div>
+      <div class="product-tile">
+        <h4>Personal Accident</h4>
+        <p>Occupation logic — different rates for different work risk. Honest visualization of why an electrician's rate differs from a teacher's.</p>
+      </div>
+      <div class="product-tile">
+        <h4>Critical Illness</h4>
+        <p>Condition selection — what's covered, what's not, with plain-language summaries and waiting periods explicit upfront.</p>
+      </div>
+      <div class="product-tile">
+        <h4>Hospital Expenses</h4>
+        <p>Room rent and sub-limit literacy — make the small print visible upfront. Less surprise at claim time.</p>
+      </div>
+    </div>
+
+    <div class="viz">
+      <p>Six small Personalize-stage screens side by side, one per product. Each clearly different — a slider here, a toggle there, a chip selector somewhere else — but visually unified by the same shell, the same trust patterns, the same buttons.</p>
+    </div>
+  </section>
+
+  <!-- 6. Cross-product trust -->
+  <section class="section text-col">
+    <h2 class="hook">The trust patterns were the pattern.</h2>
+    <p>The reason a single pattern worked across six products is that we put a lot of effort into the patterns that should never differ.</p>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h3>Price clarity</h3>
+        <p style="margin:0;">The price the user sees in Stage 3 is the price they pay. No "convenience fee" surprise at Stage 6.</p>
+      </div>
+      <div class="card">
+        <h3>Jargon translation</h3>
+        <p style="margin:0;">Every insurance term has a one-line plain-language explanation, accessible without leaving the surface.</p>
+      </div>
+      <div class="card">
+        <h3>Escape hatches</h3>
+        <p style="margin:0;">Save and resume at every stage. The user never feels trapped in a transactional funnel.</p>
+      </div>
+      <div class="card">
+        <h3>Decision confidence</h3>
+        <p style="margin:0;">Comparisons, defaults, and "most people choose…" guidance — designed to reduce decision fear, not manufacture FOMO.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Stopped selling -->
+  <section class="section text-col">
+    <h2 class="hook">We stopped selling. We started building momentum.</h2>
+    <p class="lede">Conversion is a byproduct, not a goal.</p>
+    <p>Most insurance buying flows are designed to push users toward purchase as fast as possible — minimum information, maximum urgency.</p>
+    <p>We did the opposite. The buying journey is paced. Each stage answers a question the buyer would actually ask in the same order they'd ask it. Understand → experience → commit → pay.</p>
+    <p>We earned the buyer's trust at every stage. The conversion came on its own.</p>
+  </section>
+
+  <!-- 8. Why pattern won -->
+  <section class="section text-col">
+    <h2 class="hook">Why a pattern beat six bespoke flows.</h2>
+    <ul>
+      <li><strong>Faster handoff.</strong> Engineering had one shell to build, six modules to plug into it.</li>
+      <li><strong>Faster product velocity.</strong> Adding the seventh product (when it comes) won't require a new design cycle. The pattern absorbs it.</li>
+      <li><strong>Brand consistency.</strong> A user who bought Motor and later returns to buy Critical Illness recognizes the surface immediately. Trust compounds.</li>
+      <li><strong>Lower cognitive load.</strong> A user who learns the pattern once knows how to buy any future product on CoverSure.</li>
+    </ul>
+  </section>
+
+  <!-- 9. Outcome -->
+  <section class="section text-col">
+    <h2 class="hook">When the launch went live.</h2>
+
+    <div class="outcome-strip">
+      <span class="pill">Buy Insurance ~15-20×</span>
+      <span class="pill">Motor Club ~8-10×</span>
+    </div>
+
+    <p>Buy Insurance at <strong>~15-20×</strong> is the single strongest engagement number in the entire portfolio. It's the headline outcome of the zero-to-one launch.</p>
+    <p>Motor Club at <strong>~8-10×</strong> shows the specialization story worked — Motor's product-specific surface earned the most direct return engagement.</p>
+
+    <p class="kicker">Daily active user ranges, before vs after the buying journeys went live. Specific exact numbers are confidential; ranges and multipliers shown.</p>
+  </section>
+
+  <!-- Connect panel -->
+  <section class="text-col">
+    <div class="connect">
+      <h3>Where this connects</h3>
+      <div class="connect-grid">
+        <a href="cs1.html" class="connect-link">
+          <span class="num">CASE STUDY 1</span>
+          <h4>CoverSure Ecosystem</h4>
+          <p>The hub points users into a buying journey when their state warrants it.</p>
+        </a>
+        <a href="cs2.html" class="connect-link">
+          <span class="num">CASE STUDY 2</span>
+          <h4>Insurance Portfolio</h4>
+          <p>The Contextual Buy-Add section is where most buying journeys actually start.</p>
+        </a>
+        <a href="cs3.html" class="connect-link">
+          <span class="num">CASE STUDY 3</span>
+          <h4>Trust Infrastructure</h4>
+          <p>The same trust patterns — sync, jargon translation, escape hatches — reused inside every stage of the buying flow.</p>
+        </a>
+        <a href="cs5.html" class="connect-link">
+          <span class="num">CASE STUDY 5</span>
+          <h4>Visual System</h4>
+          <p>The visual rhythm and action priority that makes a 7-stage flow feel calm, not bureaucratic.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cs-footer">
+    <p>Built at CoverSure with the product, engineering, and design team.</p>
+    <p style="margin-top: 8px;"><a href="index.html">← Back to portfolio</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust Infrastructure &amp; Policy Intelligence — CoverSure portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page">
+
+  <header class="topbar">
+    <div class="crumbs"><a href="index.html">CoverSure portfolio</a> <span>·</span> Case study 3 of 5 <span>·</span> <strong>Deep dive</strong></div>
+    <div class="meta">~5 min read</div>
+  </header>
+
+  <!-- 1. Hero -->
+  <section class="section text-col">
+    <p class="eyebrow">Case study 3 · Deep dive</p>
+    <h1 class="display">Insurance systems break trust when users can't see what's happening.</h1>
+    <p class="subhead">We designed the artifacts that earned trust where competitors had nothing — sync transparency, missing fields, policy share, multi-insurer details, and family-grade reports.</p>
+
+    <div class="bars">
+      <span class="bar on"><span class="dot"></span>Add Policy</span>
+      <span class="bar"><span class="dot"></span>Buy Policy</span>
+      <span class="bar"><span class="dot"></span>Check Risk Score</span>
+      <span class="bar on"><span class="dot"></span>Share Policy</span>
+    </div>
+
+    <p class="kicker">What this case study proves: senior systems thinking, UX depth, trust design.</p>
+
+    <div class="callout">
+      <p>None of the artifacts in this case study exist in competing Indian insurance apps. Add Policy, Sync, Share, multi-insurer Policy Details, family-grade reports — these are not platform features anywhere else. They became the trust foundation that made CoverSure's retention story possible.</p>
+    </div>
+  </section>
+
+  <!-- 2. Anchor metaphor -->
+  <section class="section text-col">
+    <h2 class="hook">Like a courier tracking page — even when nothing's moving, you trust the system because you can see it.</h2>
+    <p class="lede">Trust isn't built by promises. It's built by visibility.</p>
+    <p>When you order something online, you don't trust the courier because they're fast. You trust them because at every step — picked up, in transit, out for delivery, delivered — you can see exactly where your package is.</p>
+    <p>Insurance has the same problem and almost none of the solutions. Documents disappear into a black box. Verification takes hours, sometimes days. Users panic. Most apps don't even tell you whether their upload worked.</p>
+    <p>We built CoverSure's trust infrastructure as a courier tracking page — for documents, for completeness, for risk, for shared coverage.</p>
+  </section>
+
+  <!-- 3. Sync transparency -->
+  <section class="section text-col">
+    <p class="kicker">Trust artifact 01</p>
+    <h2 class="hook">Users thought the product was broken. It wasn't.</h2>
+    <p>When a user uploads a policy, the system has to do real work behind the scenes — OCR, insurer verification, schema mapping, sometimes a manual review.</p>
+    <p>In the previous version, none of this was visible. Users uploaded, saw a thank-you screen, and assumed nothing happened. They re-uploaded. They emailed support. They left.</p>
+    <p>We made the invisible visible.</p>
+
+    <div class="card-grid cols-3">
+      <div class="card"><h3>Uploading</h3><p style="margin:0;">The document is being received.</p></div>
+      <div class="card"><h3>Processing</h3><p style="margin:0;">We're reading the policy fields.</p></div>
+      <div class="card"><h3>Syncing</h3><p style="margin:0;">Verifying with the insurer.</p></div>
+    </div>
+
+    <div class="viz">
+      <p>Sync status UI — full-bleed screen showing the four-step processing strip with the current step active. Add an "estimated time" line and a small "what we're checking" expander for users who want detail.</p>
+    </div>
+
+    <p>The system didn't get faster. It just stopped feeling broken.</p>
+  </section>
+
+  <!-- 4. Missing Fields -->
+  <section class="section text-col">
+    <p class="kicker">Trust artifact 02</p>
+    <h2 class="hook">Compliance work, reframed as a service.</h2>
+    <p>Some policy uploads come back partial. Date of birth missing, nominee unclear, sub-limit not parsed.</p>
+    <p>Most apps treat this as a nag. <em>"Please complete your profile."</em> A red dot. A push notification.</p>
+    <p>We treated it as a guided step — short, dignified, and explained. Why this field matters. What changes if it's missing. How long it'll take.</p>
+
+    <div class="viz">
+      <p>Missing Fields surface — a clean card showing 2-3 fields to complete, each with a one-line "why this matters" explanation underneath. No red dots. No alarms. Just calm progress.</p>
+    </div>
+
+    <p>Users completed the missing fields because they understood the value. The conversation changed from <em>"the app is bothering me"</em> to <em>"the app is helping me finish what I started."</em></p>
+  </section>
+
+  <!-- 5. Multi-insurer policy details -->
+  <section class="section text-col">
+    <p class="kicker">Trust artifact 03</p>
+    <h2 class="hook">A policy you can actually read.</h2>
+    <p>Insurance policies are unreadable by design. Twenty pages of legal text, exclusions hidden in footnotes, sub-limits buried inside annexures. The information is technically present and practically inaccessible.</p>
+    <p>We rebuilt the policy details surface around what a user actually needs to know — sum insured, claim conditions, exclusions, network hospitals, renewal date, things to watch out for at claim time.</p>
+
+    <div class="viz">
+      <p>Policy details screen — top hero card with sum insured + sleeve information, then sectioned content with progressive disclosure. Each section is one human-readable insight, not a chunk of policy language.</p>
+    </div>
+
+    <p>The legal document still exists. But the user doesn't have to read it to understand what they bought.</p>
+  </section>
+
+  <!-- 6. Policy Share -->
+  <section class="section text-col">
+    <p class="kicker">Trust artifact 04</p>
+    <h2 class="hook">Insurance loses value if family members can't access it during emergencies.</h2>
+    <p class="lede">Share isn't a viral mechanic. It's care.</p>
+    <p>Most "share" features in apps are growth tools — invite a friend, get a reward. We rejected that frame entirely.</p>
+    <p>Policy Share inside CoverSure exists for one reason: when the worst happens, the people who need the policy details should already have them. Not buried in someone's email. Not on someone else's phone.</p>
+
+    <div class="card-grid cols-2">
+      <div class="card">
+        <h3>The artifact</h3>
+        <p style="margin:0;">A clean, family-readable summary of a policy — sum insured, claim contact, network hospitals, what to do first. Designed to be useful in a crisis, not just shown off.</p>
+      </div>
+      <div class="card">
+        <h3>The flow</h3>
+        <p style="margin:0;">Share happens contextually inside the portfolio, attached to a person. Not a top-level feature. Not a pop-up. A care gesture, not a marketing one.</p>
+      </div>
+    </div>
+
+    <div class="viz">
+      <p>Policy share artifact — a clean PDF/share card preview with the family-grade summary visible. Plus the in-app share flow inside the portfolio, attached to a specific person.</p>
+    </div>
+
+    <div class="outcome-strip">
+      <span class="pill">Share Policy ~2× daily users</span>
+    </div>
+  </section>
+
+  <!-- 7. Health and Life PDF reports -->
+  <section class="section text-col">
+    <p class="kicker">Trust artifact 05</p>
+    <h2 class="hook">Tangibility is retention.</h2>
+    <p>Most insurance interactions happen on a screen, leave nothing behind, and disappear from memory within the day.</p>
+    <p>The Health and Life PDF reports are deliberately tangible. A user can open one, save it, send it to their doctor, show it to a parent, print it for the family folder.</p>
+    <p>It exists between sessions — and pulls users back into the app when they want it again.</p>
+
+    <div class="viz">
+      <p>PDF report cover + 1-2 inside spreads. Medical-grade clarity, warm CoverSure visual language. The cover sets a tone of "this is for you, not for our records."</p>
+    </div>
+  </section>
+
+  <!-- 8. CoverPRO + Serenader -->
+  <section class="section text-col">
+    <p class="kicker">Trust artifact 06</p>
+    <h2 class="hook">Expert tools as depth signals.</h2>
+    <p><strong>CoverPRO</strong> and the <strong>Serenader policy value calculator</strong> are decision-support tools — they help users assess whether their cover is enough, what a policy is actually worth, and whether they're over-insuring or under-insuring.</p>
+    <p>Most users won't open them. The ones who do become CoverSure's deepest users.</p>
+    <p>For everyone else, their existence is a signal — <em>"this platform has room to grow into."</em> That alone affects how casual users perceive the brand.</p>
+
+    <div class="viz">
+      <p>CoverPRO and Serenader hero artwork side by side. Treat them as named tools with their own visual identity inside the broader CoverSure system.</p>
+    </div>
+  </section>
+
+  <!-- 9. The connecting thread -->
+  <section class="section text-col">
+    <h2 class="hook">Six artifacts. One promise.</h2>
+    <p class="lede">Every artifact in this case study tells the user the same thing: <em>we won't hide anything from you.</em></p>
+    <p>Sync shows you what we're doing. Missing Fields shows you what we still need. Policy Details shows you what you actually bought. Share shows you what your family can see. Reports give you something you can hold. Pro tools show you the depth available when you want it.</p>
+    <p>None of these features exist in any competing Indian insurance app. Together they're the trust foundation of CoverSure's retention story.</p>
+  </section>
+
+  <!-- Connect panel -->
+  <section class="text-col">
+    <div class="connect">
+      <h3>Where this connects</h3>
+      <div class="connect-grid">
+        <a href="cs1.html" class="connect-link">
+          <span class="num">CASE STUDY 1</span>
+          <h4>CoverSure Ecosystem</h4>
+          <p>The hub framing — these trust artifacts are why the ecosystem holds together.</p>
+        </a>
+        <a href="cs2.html" class="connect-link">
+          <span class="num">CASE STUDY 2</span>
+          <h4>Insurance Portfolio</h4>
+          <p>Where Sync, Missing Fields, Share, and Policy Details actually live and surface.</p>
+        </a>
+        <a href="cs4.html" class="connect-link">
+          <span class="num">CASE STUDY 4</span>
+          <h4>Buying Journeys</h4>
+          <p>The same trust patterns reused inside every buying flow — price clarity, jargon translation, escape hatches.</p>
+        </a>
+        <a href="cs5.html" class="connect-link">
+          <span class="num">CASE STUDY 5</span>
+          <h4>Visual System</h4>
+          <p>The visual calmness that lets dense information feel readable instead of overwhelming.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cs-footer">
+    <p>Built at CoverSure with the product, engineering, and design team.</p>
+    <p style="margin-top: 8px;"><a href="index.html">← Back to portfolio</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
